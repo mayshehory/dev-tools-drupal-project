@@ -1,121 +1,86 @@
 # Dev Tools - Drupal Project
 
 ## Team Members
-
 - May Shehory
 - Nir Dor
 - Tomer Elankry
 
----
+## About the Project
 
-## Project Description
+For this project we created a Drupal website running with Docker and PostgreSQL.
 
-In this project we built a Drupal website using Docker and PostgreSQL.
+The website contains a glossary with Linux commands from the Dev Tools course.  
+We also wrote several Bash scripts for setting up the project, backing it up, restoring it and cleaning the environment.
 
-The website contains a glossary of Linux commands from the Dev Tools course.
-
-We also created Bash scripts that make it easy to create the environment, back up the website, restore it and clean the Docker environment.
-
----
-
-## Technologies
-
-- Ubuntu
-- Docker
-- Drupal
-- PostgreSQL
-- Bash
-- Git
-
----
+We used Ubuntu, Docker, Drupal, PostgreSQL, Bash and Git.
 
 ## Project Files
 
-**setup.sh**
+- `setup.sh` - sets up the Docker network, volumes and containers.
+- `backup.sh` - creates a backup of the PostgreSQL database and Drupal files.
+- `restore.sh` - restores the website from the backup files.
+- `cleanup.sh` - removes the containers, volumes, images and Docker network.
+- `backup/` - contains the database and Drupal files backups.
 
-Creates the Docker network, volumes and containers required for the project.
+## How to Run
 
-**backup.sh**
-
-Creates a backup of the PostgreSQL database and the Drupal files.
-
-**restore.sh**
-
-Restores the website from the backup files.
-
-**cleanup.sh**
-
-Removes all Docker containers, volumes, images and the Docker network created for the project.
-
----
-
-## Running the Project
-
-Clone the repository:
+First clone the repository:
 
 ```bash
 git clone https://github.com/mayshehory/dev-tools-drupal-project.git
-```
-
-Enter the project folder:
-
-```bash
 cd dev-tools-drupal-project
 ```
 
-Give execution permission:
+Give the scripts permission to run:
 
 ```bash
 chmod +x *.sh
 ```
 
-Create the environment:
+Run the setup script:
 
 ```bash
 ./setup.sh
 ```
 
-Open your browser:
-
-```
-http://localhost:8080
-```
-
-Restore the website:
+Then restore the website:
 
 ```bash
 ./restore.sh
 ```
 
-Refresh the browser and the website will be restored with all users and glossary content.
+Open the website at:
 
----
+```text
+http://localhost:8080
+```
 
-## Creating a Backup
+If the website was already open before running the restore script, refresh the page.
 
-To create a new backup run:
+The restored website should contain the users and the course glossary content.
+
+## Backup
+
+After making changes to the website, a new backup can be created with:
 
 ```bash
 ./backup.sh
 ```
 
-The backup files will be saved in the `backup` folder.
+The backup files are saved in the `backup` folder.
 
----
+## Cleanup
 
-## Cleaning the Environment
-
-To remove all Docker resources created by the project run:
+To remove the Docker environment:
 
 ```bash
 ./cleanup.sh
 ```
 
----
+This removes the containers, volumes, images and network created for the project.
 
 ## Notes
 
-- Docker must be installed before running the project.
-- An internet connection is required the first time Docker downloads the images.
-- Backup files are stored inside the `backup` folder.
-- If changes are made to the website, run `backup.sh` again to create an updated backup.
+Docker needs to be installed before running the scripts.
+
+On the first setup, Docker may take some time to download the required images.
