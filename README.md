@@ -3,7 +3,7 @@
 ## Team Members
 - May Shehory
 - Nir Dor
-- Tomer Elankry
+- Tommer Elankri
 
 ## About the Project
 
